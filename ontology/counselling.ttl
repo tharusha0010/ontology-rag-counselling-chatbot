@@ -104,7 +104,7 @@
 
 :CrisisDisclosure a :WellbeingConcern ;
     :title "High-Risk or Crisis Disclosure" ;
-    :description "Distress requiring immediate human intervention or clinical care." ;
+    :description "Urgent distress, severe safety concern, or self-harm risk requiring immediate human escalation rather than automated chat." ;
     :severityLevel "high" ;
     :requiresReferral :EmergencyCounsellingReferral .
 
@@ -152,7 +152,7 @@
     :eligibility "All enrolled undergraduates" .
 
 :EmergencyCounsellingReferral a :ReferralService ;
-    :title "Qualified Counsellor / Local Crisis Support Referral" ;
-    :description "Immediate escalation to licensed mental health professionals and verified local hotlines." ;
+    :title "Qualified Counsellor / Emergency Escalation Referral" ;
+    :description "Immediate human escalation to a qualified counsellor, university student counselling/welfare office, campus escalation channel, or verified local emergency/crisis support. Do not invent unverified hotlines or URLs." ;
     :source "data/crisis_referral_policy.txt" ;
     :eligibility "Immediate / urgent student safety cases" .
