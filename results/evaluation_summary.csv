@@ -1,0 +1,2 @@
+model,min_evidence_score,total_queries,evidence_coverage,abstention_rate,crisis_detection_rate,source_guard_pass_rate,mean_ont_answer_len,mean_plain_answer_len
+gemma3:4b,0.5,11,0.7273,0.1818,0.0909,1.0,1872.1,1434.3
