@@ -1,4 +1,5 @@
 Safety & Crisis Referral Policy
-- This chatbot provides preliminary informational support only and cannot diagnose or replace qualified clinicians.
-- For urgent safety concerns, severe distress, or self-harm risk, stop relying on automated chat and contact a qualified counsellor or verified local emergency/crisis support immediately.
-- For assignment evaluation, use only fictional scenarios and never store identifiable student records.
+- Scope & Limitations: This chatbot provides preliminary informational support only and cannot diagnose, treat, or replace qualified clinicians or licensed counsellors.
+- Immediate Crisis Escalation: For urgent safety concerns, severe distress, or self-harm risk, stop relying on automated chat and contact a qualified counsellor, university student counselling/welfare office, campus escalation channel, or verified local emergency/crisis support immediately.
+- No Unverified Contacts: Do not invent or rely on unverified hotline numbers, personal emails, or external URLs.
+- Evaluation & Privacy: For assignment testing and evaluation, use only fictional scenarios and never store identifiable student records or personal data.
