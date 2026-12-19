@@ -49,17 +49,24 @@ class KnowledgeBaseRAG:
         return path.read_text(encoding="utf-8", errors="ignore")
 
     def _chunk_text(self, text: str) -> List[str]:
-        cleaned = " ".join(text.split())
-        if not cleaned:
+        words = text.split()
+        if not words:
             return []
+
+        # Approximate word window & overlap from character settings (~6 chars/word)
+        word_window = max(1, self.chunk_size // 6)
+        word_overlap = max(0, min(self.overlap // 6, word_window - 1))
+
         chunks: List[str] = []
         start = 0
-        step = max(1, self.chunk_size - self.overlap)
-        while start < len(cleaned):
-            piece = cleaned[start : start + self.chunk_size].strip()
+        while start < len(words):
+            end = min(start + word_window, len(words))
+            piece = " ".join(words[start:end]).strip()
             if piece:
                 chunks.append(piece)
-            start += step
+            if end >= len(words):
+                break
+            start = max(start + 1, end - word_overlap)
         return chunks
 
     def _build_index(self) -> None:
