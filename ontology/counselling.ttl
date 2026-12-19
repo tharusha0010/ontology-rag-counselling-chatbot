@@ -1,0 +1,158 @@
+@prefix : <http://example.org/counselling#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:CounsellingOntology a owl:Ontology ;
+    rdfs:label "Undergraduate Counselling Support Ontology" ;
+    rdfs:comment "Domain ontology for student concerns, guidance documents, support resources, and referral services." .
+
+# Classes
+:StudentConcern a owl:Class ;
+    rdfs:label "Student Concern" .
+
+:AcademicConcern a owl:Class ;
+    rdfs:subClassOf :StudentConcern ;
+    rdfs:label "Academic Concern" .
+
+:WellbeingConcern a owl:Class ;
+    rdfs:subClassOf :StudentConcern ;
+    rdfs:label "Wellbeing Concern" .
+
+:SupportResource a owl:Class ;
+    rdfs:label "Support Resource" .
+
+:GuidanceDocument a owl:Class ;
+    rdfs:subClassOf :SupportResource ;
+    rdfs:label "Guidance Document" .
+
+:ReferralService a owl:Class ;
+    rdfs:subClassOf :SupportResource ;
+    rdfs:label "Referral Service" .
+
+# Object Properties
+:hasConcern a owl:ObjectProperty ;
+    rdfs:domain :StudentConcern ;
+    rdfs:range :StudentConcern ;
+    rdfs:label "has concern" .
+
+:supportedBy a owl:ObjectProperty ;
+    rdfs:domain :StudentConcern ;
+    rdfs:range :SupportResource ;
+    rdfs:label "supported by" .
+
+:recommendsResource a owl:ObjectProperty ;
+    rdfs:domain :StudentConcern ;
+    rdfs:range :GuidanceDocument ;
+    rdfs:label "recommends resource" .
+
+:requiresReferral a owl:ObjectProperty ;
+    rdfs:domain :StudentConcern ;
+    rdfs:range :ReferralService ;
+    rdfs:label "requires referral" .
+
+# Data Properties
+:title a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+:description a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+:source a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+:eligibility a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+:severityLevel a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+# Concern Instances
+:ExamStress a :WellbeingConcern ;
+    :title "Examination Stress" ;
+    :description "Anxiety, burnout, and pressure before or during university exams." ;
+    :severityLevel "moderate" ;
+    :recommendsResource :ExamPrepGuide ;
+    :supportedBy :StudentCounsellingUnit .
+
+:StudyPlanningIssue a :AcademicConcern ;
+    :title "Study Planning and Academic Difficulty" ;
+    :description "Difficulty managing coursework, modules, or revision schedules." ;
+    :severityLevel "low-to-moderate" ;
+    :recommendsResource :StudyPlannerGuide ;
+    :supportedBy :AcademicAdvisingDesk .
+
+:TimeManagementIssue a :AcademicConcern ;
+    :title "Time Management Challenge" ;
+    :description "Struggling to balance lectures, assignments, and rest." ;
+    :severityLevel "low-to-moderate" ;
+    :recommendsResource :TimeManagementGuide .
+
+:AdjustmentDifficulty a :WellbeingConcern ;
+    :title "University Adjustment Difficulty" ;
+    :description "Homesickness, social isolation, or transition stress for undergraduates." ;
+    :severityLevel "moderate" ;
+    :recommendsResource :AdjustmentGuide ;
+    :supportedBy :StudentCounsellingUnit .
+
+:FinancialConcern a :WellbeingConcern ;
+    :title "Financial Concern" ;
+    :description "Tuition, living cost, or scholarship uncertainty affecting studies." ;
+    :severityLevel "moderate" ;
+    :supportedBy :FinancialAidOffice .
+
+:CrisisDisclosure a :WellbeingConcern ;
+    :title "High-Risk or Crisis Disclosure" ;
+    :description "Distress requiring immediate human intervention or clinical care." ;
+    :severityLevel "high" ;
+    :requiresReferral :EmergencyCounsellingReferral .
+
+# Resource & Referral Instances
+:ExamPrepGuide a :GuidanceDocument ;
+    :title "Undergraduate Exam Stress & Revision Guide" ;
+    :description "Evidence-based study blocks, sleep hygiene, and grounding techniques." ;
+    :source "data/exam_stress_guide.txt" ;
+    :eligibility "All enrolled undergraduates" .
+
+:StudyPlannerGuide a :GuidanceDocument ;
+    :title "Semester Study Planning Handbook" ;
+    :description "Syllabus breakdown, priority matrices, and advisor check-in steps." ;
+    :source "data/academic_advising_faq.txt" ;
+    :eligibility "All enrolled undergraduates" .
+
+:TimeManagementGuide a :GuidanceDocument ;
+    :title "Time Management for Engineering & Computing Students" ;
+    :description "Weekly scheduling templates and deadline buffers." ;
+    :source "data/time_management_guide.txt" ;
+    :eligibility "All enrolled undergraduates" .
+
+:AdjustmentGuide a :GuidanceDocument ;
+    :title "Campus Transition & Wellbeing Guide" ;
+    :description "Peer groups, orientation resources, and routine building." ;
+    :source "data/wellbeing_support.txt" ;
+    :eligibility "First-year and transferring undergraduates" .
+
+:AcademicAdvisingDesk a :ReferralService ;
+    :title "Department Academic Advising Desk" ;
+    :description "Faculty advisors for course loads, prerequisites, and extensions." ;
+    :source "data/academic_advising_faq.txt" ;
+    :eligibility "Undergraduate students" .
+
+:FinancialAidOffice a :ReferralService ;
+    :title "Student Financial Aid & Bursary Office" ;
+    :description "Verified institutional guidance on bursaries and payment plans." ;
+    :source "data/financial_support.txt" ;
+    :eligibility "Registered students with financial hardship" .
+
+:StudentCounsellingUnit a :ReferralService ;
+    :title "University Student Counselling Unit" ;
+    :description "Confidential preliminary counselling appointments with qualified staff." ;
+    :source "data/wellbeing_support.txt" ;
+    :eligibility "All enrolled undergraduates" .
+
+:EmergencyCounsellingReferral a :ReferralService ;
+    :title "Qualified Counsellor / Local Crisis Support Referral" ;
+    :description "Immediate escalation to licensed mental health professionals and verified local hotlines." ;
+    :source "data/crisis_referral_policy.txt" ;
+    :eligibility "Immediate / urgent student safety cases" .
