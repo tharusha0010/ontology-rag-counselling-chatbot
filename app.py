@@ -16,7 +16,7 @@ with st.sidebar:
     model_name = st.text_input("Ollama Model", value="gemma3:4b")
     use_ontology = st.toggle("Enable Ontology-Enhanced RAG", value=True)
     top_k = st.slider("Top-K Retrieved Chunks", min_value=1, max_value=6, value=3)
-    min_score = st.slider("Min Evidence Score (Abstention)", min_value=0.05, max_value=0.60, value=0.18, step=0.01)
+    min_score = st.slider("Min Evidence Score (Abstention)", min_value=0.05, max_value=0.60, value=0.48, step=0.01)
 
     st.divider()
     st.markdown(
