@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
-from typing import List
+from typing import Any, Dict, List
 import numpy as np
 from pypdf import PdfReader
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -40,6 +40,7 @@ class KnowledgeBaseRAG:
         self._doc_embeddings = None
         self._tfidf = None
         self._tfidf_matrix = None
+        self._index_mode = "empty"
         self._build_index()
 
     def _read_file(self, path: Path) -> str:
@@ -70,15 +71,31 @@ class KnowledgeBaseRAG:
         return chunks
 
     def _build_index(self) -> None:
+        self.chunks = []
+        self._embedder = None
+        self._doc_embeddings = None
+        self._tfidf = None
+        self._tfidf_matrix = None
+        self._index_mode = "empty"
+
+        if not self.data_dir.exists():
+            return
+
         files = sorted(
-            [p for p in self.data_dir.rglob("*") if p.is_file() and p.suffix.lower() in {".txt", ".md", ".pdf"}]
+            [
+                p
+                for p in self.data_dir.rglob("*")
+                if p.is_file() and p.suffix.lower() in {".txt", ".md", ".pdf"}
+            ]
         )
         for path in files:
             raw = self._read_file(path)
             for idx, piece in enumerate(self._chunk_text(raw)):
                 self.chunks.append(
                     {
-                        "source": str(path).replace("\\", "/"),
+                        "source": path.relative_to(self.data_dir).as_posix()
+                        if self.data_dir.name == "data"
+                        else str(path).replace("\\", "/"),
                         "chunk_id": idx,
                         "text": piece,
                     }
@@ -92,25 +109,43 @@ class KnowledgeBaseRAG:
         # Lexical / TF-IDF fallback index (always available & fast)
         self._tfidf = TfidfVectorizer(stop_words="english")
         self._tfidf_matrix = self._tfidf.fit_transform(texts)
+        self._index_mode = "tfidf_cosine"
 
-        # Dense semantic embedding index
+        # Dense semantic embedding index (normalized float32 matrix for cosine/dot-product)
         if SentenceTransformer is not None:
             try:
                 self._embedder = SentenceTransformer(self.embedding_model_name)
                 emb = self._embedder.encode(texts, normalize_embeddings=True)
                 self._doc_embeddings = np.asarray(emb, dtype=np.float32)
+                self._index_mode = "dense_embedding"
             except Exception:
                 self._embedder = None
                 self._doc_embeddings = None
 
-    def retrieve(self, query: str, expanded_terms: List[str] | None = None, top_k: int = 3) -> List[RetrievedChunk]:
-        if not self.chunks:
+    @staticmethod
+    def _build_query(query: str, expanded_terms: List[str] | None = None) -> str:
+        base = query.strip()
+        if not expanded_terms:
+            return base
+        extras = [t.strip() for t in expanded_terms if t and t.strip()]
+        return f"{base} {' '.join(extras)}".strip()
+
+    def retrieve(
+        self,
+        query: str,
+        expanded_terms: List[str] | None = None,
+        top_k: int = 3,
+    ) -> List[RetrievedChunk]:
+        if not self.chunks or not query.strip() or top_k <= 0:
             return []
 
-        expanded_query = query if not expanded_terms else f"{query} {' '.join(expanded_terms)}"
+        expanded_query = self._build_query(query, expanded_terms)
 
         if self._embedder is not None and self._doc_embeddings is not None:
-            q_emb = np.asarray(self._embedder.encode([expanded_query], normalize_embeddings=True), dtype=np.float32)
+            q_emb = np.asarray(
+                self._embedder.encode([expanded_query], normalize_embeddings=True),
+                dtype=np.float32,
+            )
             scores = (self._doc_embeddings @ q_emb.T).reshape(-1)
             method = "dense_embedding"
         else:
@@ -118,7 +153,8 @@ class KnowledgeBaseRAG:
             scores = cosine_similarity(q_vec, self._tfidf_matrix).reshape(-1)
             method = "tfidf_cosine"
 
-        top_indices = np.argsort(scores)[::-1][:top_k]
+        k = min(top_k, len(self.chunks))
+        top_indices = np.argsort(scores)[::-1][:k]
         results: List[RetrievedChunk] = []
         for idx in top_indices:
             item = self.chunks[int(idx)]
@@ -132,3 +168,13 @@ class KnowledgeBaseRAG:
                 )
             )
         return results
+
+    def get_stats(self) -> Dict[str, Any]:
+        sources = sorted({c["source"] for c in self.chunks})
+        return {
+            "data_dir": str(self.data_dir),
+            "total_chunks": len(self.chunks),
+            "indexed_sources": sources,
+            "retrieval_mode": self._index_mode,
+            "embedding_model": self.embedding_model_name if self._embedder is not None else None,
+        }
