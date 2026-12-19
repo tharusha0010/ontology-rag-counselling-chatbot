@@ -1,0 +1,4 @@
+Time Management for Undergraduates
+- Use a single weekly calendar for deadlines, lab sessions, and personal recovery.
+- Tackle the hardest or most overdue task first when mental energy is highest.
+- Keep a 20% buffer for unexpected delays in coding, circuit debugging, or report writing.
