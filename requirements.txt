@@ -1,0 +1,7 @@
+streamlit
+ollama
+rdflib
+sentence-transformers
+scikit-learn
+pypdf
+pandas
