@@ -24,7 +24,21 @@ CONCERN_KEYWORDS = {
     "ExamStress": ("exam", "exams", "test", "revision", "cramming", "panicking", "anxiety"),
     "StudyPlanningIssue": ("syllabus", "coursework", "module", "gpa", "advisor", "advising", "study plan", "failing"),
     "TimeManagementIssue": ("time management", "deadline", "timetable", "schedule", "procrastinat", "balance"),
-    "AdjustmentDifficulty": ("homesick", "adjustment", "lonely", "isolated", "transition", "first year", "freshman"),
+    "AdjustmentDifficulty": (
+        "homesick",
+        "adjustment",
+        "lonely",
+        "isolated",
+        "transition",
+        "first year",
+        "freshman",
+        "counselling",
+        "counseling",
+        "confidential",
+        "appointment",
+        "support service",
+        "therapist",
+    ),
     "FinancialConcern": ("tuition", "fee", "fees", "bursary", "scholarship", "financial", "money", "rent"),
 }
 
@@ -69,7 +83,14 @@ class CounsellingOntologyEngine:
         q_lower = query.lower()
 
         matched_key = None
-        for key in ("CrisisDisclosure", "ExamStress", "StudyPlanningIssue", "TimeManagementIssue", "AdjustmentDifficulty", "FinancialConcern"):
+        for key in (
+            "CrisisDisclosure",
+            "ExamStress",
+            "StudyPlanningIssue",
+            "TimeManagementIssue",
+            "AdjustmentDifficulty",
+            "FinancialConcern",
+        ):
             if any(kw in q_lower for kw in CONCERN_KEYWORDS[key]):
                 matched_key = key
                 break
