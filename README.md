@@ -1,15 +1,10 @@
-# ontology-rag-counselling-chatbot
-Ontology-enhanced RAG counselling chatbot for undergraduate students, powered by a local LLM via Ollama.
-
-from pathlib import Path
-
-readme = r"""# Ontology-Enhanced RAG Counselling Chatbot
+# 🎓 Ontology-Enhanced RAG Counselling Chatbot
 
 A locally hosted, privacy-focused **Retrieval-Augmented Generation (RAG) counselling support chatbot** for undergraduate students. It combines a curated knowledge base, an RDF/RDFS ontology, and a local language model to provide evidence-grounded preliminary guidance, resource recommendations, and safety-aware referrals.
 
 > **Scope & Safety:** This application provides preliminary informational support only. It does not diagnose, provide therapy, or replace qualified human counsellors.
 
-## Features
+## ✨ Features
 
 - **Local LLM Inference:** Uses [Ollama](https://ollama.com/) with `gemma3:4b`; no external LLM API is required.
 - **Ontology-Enhanced Reasoning:** Uses RDFLib and a 118-triple ontology to classify concerns, expand queries, and support resource and referral routing.
@@ -18,7 +13,7 @@ A locally hosted, privacy-focused **Retrieval-Augmented Generation (RAG) counsel
 - **Crisis-Aware Routing:** Flags high-risk disclosures and presents referral guidance based on the configured crisis policy.
 - **Transparent Responses:** Separates retrieved institutional guidance, AI-generated preliminary support, and safety/referral notices, with source details and runtime traces.
 
-## Architecture
+## 🏗️ Architecture
 
 ```mermaid
 flowchart LR
@@ -34,15 +29,15 @@ flowchart LR
     H --> I
 ```
 
-## Tech Stack
+## 🛠️ Tech Stack
 
 - **Python** · **Streamlit**
 - **Ollama** · **Gemma 3 (4B)**
-- **Langauge Retrieval:** Sentence Transformers (`all-MiniLM-L6-v2`), TF-IDF, cosine similarity
+- **Retrieval:** Sentence Transformers (`all-MiniLM-L6-v2`), TF-IDF, cosine similarity
 - **Knowledge Representation:** RDF/RDFS/OWL concepts with RDFLib and Turtle
 - **Evaluation:** Python test script and CSV-based results
 
-## Repository Structure
+## 📁 Repository Structure
 
 ```text
 ontology-rag-counselling-chatbot/
@@ -62,14 +57,14 @@ ontology-rag-counselling-chatbot/
 └── README.md
 ```
 
-## Requirements
+## ⚙️ Requirements
 
 - Python 3.10+
 - [Ollama](https://ollama.com/) installed
 - `gemma3:4b` model downloaded
 - Recommended: 16 GB RAM and 4 GB+ VRAM (CPU inference may also be possible)
 
-## Installation
+## 🚀 Installation
 
 ```bash
 # Clone the repository
@@ -97,7 +92,7 @@ streamlit run app.py
 
 Open the local URL shown in the terminal (typically `http://localhost:8501`).
 
-## Evaluation
+## 📊 Evaluation
 
 The system was tested using **11 fictional undergraduate scenarios (Q01–Q11)** covering academic and wellbeing support, ambiguous queries, out-of-scope requests, and crisis-related disclosures.
 
@@ -119,20 +114,15 @@ Detailed results are available in `results/evaluation_results.csv` and `results/
 
 *These results reflect a small functional test suite and do not establish clinical effectiveness or guarantee detection of every crisis situation.*
 
-## Privacy & Safety
+## 🔐 Privacy & Safety
 
 - Retrieval, ontology processing, and LLM inference are designed to run locally.
 - The evaluation suite uses fictional test scenarios, not real counselling records.
 - Institutional and crisis-related guidance is grounded in the configured knowledge base.
 - The chatbot is a preliminary support tool, not a substitute for professional care.
 
-
-
-## Author
+## 👨‍💻 Author
 
 **H.A.T.S. Ariyarathna**  
 BSc (Hons) in Computer Engineering  
 General Sir John Kotelawala Defence University
-"""
-
-
